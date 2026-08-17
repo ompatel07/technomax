@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0a0908"/>
+  <ellipse cx="32" cy="32" rx="24" ry="15" fill="none" stroke="#1e5fae" stroke-width="4" transform="rotate(-18 32 32)"/>
+  <ellipse cx="32" cy="32" rx="24" ry="15" fill="none" stroke="#e0311f" stroke-width="4" transform="rotate(18 32 32)"/>
+  <text x="32" y="39" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#f2660f" text-anchor="middle">TM</text>
+</svg>

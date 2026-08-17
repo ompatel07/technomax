@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Anchor targets must clear the fixed header when the browser (rather than
+     ScrollToTop) performs the jump — e.g. loading /#contact directly. */
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  body {
+    @apply bg-base text-white font-body antialiased;
+    background-color: #0a0908;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+
+  ::selection {
+    background-color: #f2660f;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-6 sm:px-8 lg:px-12 xl:px-20;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 text-brand-orange text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase font-heading;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply w-8 h-[2px] bg-brand-orange inline-block;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orangeLight text-white font-heading font-semibold uppercase tracking-wide text-sm px-7 py-4 transition-all duration-300 ease-out;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white/70 text-white font-heading font-semibold uppercase tracking-wide text-sm px-7 py-4 transition-all duration-300 ease-out hover:bg-white/5;
+  }
+
+  .card-surface {
+    @apply bg-base-card border border-base-border;
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hide scrollbar on horizontally-scrolling mobile stat/product rows if needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ensure solution detail text remains visible even if a global/inherited style
+   applies transparency or a conflicting text color. */
+.solution-detail-text {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+/* Premium navigation: clean center-out underline, no boxes or jumping. */
+.nav-link-premium {
+  position: relative;
+  display: inline-block;
+  color: rgba(255,255,255,.85);
+  padding: .4rem 0;
+  transition: color 300ms ease;
+}
+.nav-link-premium::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: #f2660f;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  box-shadow: 0 0 8px rgba(242,102,15,.35);
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+.nav-link-premium:hover, .nav-link-premium.is-active { color: #f2660f; }
+.nav-link-premium:hover::after, .nav-link-premium.is-active::after { transform: translateX(-50%) scaleX(1); opacity: 1; }
+
+/* Mobile scroll lock only exists while the menu is actually open. */
+html, body { overflow-x: hidden; }
+body.menu-open { overflow: hidden; }
+.mobile-menu { -webkit-overflow-scrolling: touch; }
+
+/* Cinematic hero entrance: lightweight opacity + vertical reveal only. */
+.hero-item, .hero-side-card { opacity: 0; transform: translateY(24px); }
+.hero-content .hero-eyebrow { animation: heroFadeUp .75s cubic-bezier(.16,1,.3,1) .10s forwards; }
+.hero-content .hero-heading { animation: heroFadeUp .80s cubic-bezier(.16,1,.3,1) .22s forwards; }
+.hero-content .hero-description { animation: heroFadeUp .80s cubic-bezier(.16,1,.3,1) .34s forwards; }
+.hero-content .hero-cta { animation: heroFadeUp .80s cubic-bezier(.16,1,.3,1) .46s forwards; }
+.hero-content .hero-phone { animation: heroFadeUp .80s cubic-bezier(.16,1,.3,1) .58s forwards; }
+.hero-side-card { animation: heroFadeInUp .85s cubic-bezier(.16,1,.3,1) .42s forwards; }
+.hero-eyebrow::before { transform: scaleX(.25); transform-origin: left; animation: eyebrowLine .65s cubic-bezier(.16,1,.3,1) .12s forwards; }
+@keyframes heroFadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes heroFadeInUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes eyebrowLine { to { transform: scaleX(1); } }
+
+@media (max-width: 1023px) {
+  .site-header { z-index: 10001; }
+  .mobile-menu { z-index: 10000; }
+  .menu-toggle { z-index: 10002; }
+  .mobile-nav-link { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link-premium, .nav-link-premium::after { transition: none; }
+  .hero-item, .hero-side-card { opacity: 1; transform: none; animation: none !important; }
+  .hero-eyebrow::before { transform: none; animation: none !important; }
+}
+
+
+/* Performance: avoid expensive retained paint state on revealed sections. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { will-change: opacity, transform; }
+}
